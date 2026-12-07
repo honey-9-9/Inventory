@@ -7,6 +7,7 @@ import { useState } from "react";
 
 import { Pencil, Trash2 } from "lucide-react";
 
+import { QuantityControl } from "@/components/inventory/quantity-control";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { RelativeTime } from "@/components/ui/relative-time";
 import { formatQuantity, itemInitial } from "@/lib/format";
@@ -109,6 +110,14 @@ export function ItemCard({ item, onEdit, onDelete }: ItemCardProps) {
         </div>
         <StatusBadge quantity={item.quantity} lowStockThreshold={lowStockThreshold} />
       </div>
+
+      {/* A finished item has nothing left to take, and only an admin can
+          restock it, so a viewer gets the badge above and no control here. */}
+      {finished && !isAdmin ? null : (
+        <div className="mt-3">
+          <QuantityControl item={item} />
+        </div>
+      )}
 
       {item.is_demo ? (
         <p className="mt-3 text-xs text-ink-soft">Sample item</p>

@@ -49,9 +49,6 @@ function ItemThumbnail({ item, dimmed = false }: { item: Item; dimmed?: boolean 
   );
 }
 
-/** How many rows the dashboard's compact lists show before linking onward. */
-const PREVIEW_LIMIT = 6;
-
 export function DashboardView({ userName }: { userName: string }) {
   const { items, activity, summary, isAdmin, lowStockThreshold } = useInventory();
   const [formOpen, setFormOpen] = useState(false);
@@ -112,7 +109,7 @@ export function DashboardView({ userName }: { userName: string }) {
             <EmptyState icon="🥣" title="Nothing available" message="Your drawer is empty." />
           ) : (
             <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-sm shadow-black/[0.03]">
-              {available.slice(0, PREVIEW_LIMIT).map((item) => (
+              {available.map((item) => (
                 <li key={item.id} className="flex items-center gap-3 px-4 py-3">
                   <ItemThumbnail item={item} />
                   <div className="min-w-0 flex-1">
@@ -142,7 +139,7 @@ export function DashboardView({ userName }: { userName: string }) {
             />
           ) : (
             <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-sm shadow-black/[0.03]">
-              {finished.slice(0, PREVIEW_LIMIT).map((item) => (
+              {finished.map((item) => (
                 <li key={item.id} className="flex items-center gap-3 px-4 py-3">
                   <ItemThumbnail item={item} dimmed />
                   <div className="min-w-0 flex-1">
